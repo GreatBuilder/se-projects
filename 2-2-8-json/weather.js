@@ -6,3 +6,42 @@
     5.  Cloudiness: %
     6.  Rain:  mm       Had to convert key "1h" to "h1" (Can't follow # with letter in JS)
  */
+
+async function getData()
+{
+    // define arrays to store data
+    const temperature = [];
+    const humidity = [];
+    const pressure = [];
+    const windSpeed = [];
+    const rain = [];
+    const weather = [];
+    const icon = [];
+
+    const data = await fetch('weather.json') // fetch data
+    .then(data => data.json()) // convert response
+    .then(data => {
+        console.log(data);
+
+        // push data into seperate arrays
+        temperature.push(data.main.temp);
+        humidity.push(data.main.humidity);
+        pressure.push(data.main.pressure);
+        windSpeed.push(data.wind.speed);
+        rain.push(data.rain.h1);
+        weather.push(data.weather[0].description);
+        icon.push(data.weather[0].icon);
+
+        // display JSON data in the table
+        document.getElementById("temperature").innerHTML = `${temperature[0]} K`;
+        document.getElementById("humidity").innerHTML = `${humidity[0]}%`;
+        document.getElementById("pressure").innerHTML = `${pressure[0]} hPa`;
+        document.getElementById("windSpeed").innerHTML = `${windSpeed[0]} m/s`;
+        document.getElementById("rain").innerHTML = `${rain[0]} mm`;
+
+        // set the weather icon
+        document.getElementById("weather").innerHTML = `<img src="img/${icon[0]}.png" alt="rain" width = "75">`;
+    })
+}
+
+getData();
