@@ -13,6 +13,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" 
             integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous">
     </script>
+
+     <!-- chartjs scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-error-bars@4.4.5/build/index.umd.min.js"></script>
+
     <script src="covid19.js" defer></script>
 </head>
 
@@ -26,8 +31,18 @@
               </tr>
             </thead>
             <tbody>
+              
             </tbody>
           </table>
     </div>
+    <br><br>
+    <hr>
+    <!-- Line Chart of positive vs. state data from covid19.json file -->
+    <div class="container-sm">
+      <div class="container d-flex overflow-hidden" id="chart-wrapper">
+        <canvas id="lineChart"></canvas>
+      </div>
+    </div>
+    <div class="text-center" id="averages"></div>
 </body>
 </html>

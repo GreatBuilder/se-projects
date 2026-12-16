@@ -24,3 +24,10 @@ table th{
     background-color: rgb(90, 92, 92);
 }
 
+#chart-wrapper{
+    margin: auto;
+    padding: 10px; 
+    min-height: 450px;
+    justify-content: center;
+    align-items: center;  
+}
